@@ -1,25 +1,551 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Zita ❤️</title>
-<style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:white}body{min-height:100vh;background:#210b22;overflow:hidden}
-#videoBackground{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#210b22;pointer-events:none}body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(10,0,15,.32),rgba(10,0,15,.68));z-index:1;pointer-events:none}
-main{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center}.card{width:min(100%,470px);padding:28px 22px 24px;border:1px solid rgba(255,255,255,.28);border-radius:28px;background:rgba(35,8,32,.38);backdrop-filter:blur(8px);box-shadow:0 20px 65px rgba(0,0,0,.3)}
-.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:12px;opacity:.9}.heart{font-size:46px;filter:drop-shadow(0 4px 12px #ff4d95);animation:pulse 1.3s infinite}.headline{font-size:clamp(34px,9vw,48px);line-height:1.05;margin:10px 0;font-weight:800}.headline span{color:#ffb4d2}.counter{font-size:clamp(48px,15vw,76px);font-weight:900;line-height:1;margin:20px 0 5px;text-shadow:0 4px 18px rgba(0,0,0,.25)}.countlabel{opacity:.92;margin-bottom:18px}.btn{border:0;border-radius:999px;padding:15px 23px;background:linear-gradient(135deg,#ff4e91,#ff82b5);color:white;font-size:17px;font-weight:800;box-shadow:0 8px 22px #ff4e9140;cursor:pointer;transition:transform .12s}.btn:active{transform:scale(.95)}.message{font-size:16px;line-height:1.65;margin:20px 0 10px}.signature{font-style:italic;color:#ffd0e2}.small{font-size:12px;opacity:.8;margin-top:17px}.tools{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:16px}.tool{border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:9px 14px;background:rgba(255,255,255,.12);color:white;font-size:13px;cursor:pointer}.float{position:fixed;bottom:-35px;animation:rise 4s linear forwards;pointer-events:none;z-index:5}
-#intro{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(17,0,20,.35);z-index:10;backdrop-filter:blur(3px)}#intro .card{background:rgba(40,5,30,.6)}#intro p{line-height:1.7;font-size:16px}#lovePage{display:none}#sound{display:inline-flex}
-@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}@keyframes pulse{50%{transform:scale(1.13)}}
-</style></head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tesla Prime Store - explore premium electric vehicles and energy products.">
+  <title>Tesla Prime Store</title>
+
+  <style>
+    :root {
+      --black: #090909;
+      --dark: #161616;
+      --light: #f5f5f5;
+      --white: #fff;
+      --red: #e82127;
+      --muted: #a7a7a7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    nav {
+      align-items: center;
+      backdrop-filter: blur(16px);
+      background: rgba(9, 9, 9, 0.82);
+      display: flex;
+      justify-content: space-between;
+      left: 0;
+      padding: 20px 7%;
+      position: fixed;
+      right: 0;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.22rem;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: var(--red);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #ddd;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .cart-button,
+    .primary-button,
+    .secondary-button,
+    .product-button {
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-block;
+      font-weight: 700;
+      padding: 12px 22px;
+      transition: 0.2s ease;
+    }
+
+    .cart-button,
+    .primary-button,
+    .product-button {
+      background: var(--red);
+      border: 1px solid var(--red);
+      color: var(--white);
+    }
+
+    .cart-button:hover,
+    .primary-button:hover,
+    .product-button:hover {
+      background: #c9181e;
+      border-color: #c9181e;
+      transform: translateY(-2px);
+    }
+
+    .secondary-button {
+      background: transparent;
+      border: 1px solid var(--white);
+      color: var(--white);
+    }
+
+    .secondary-button:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .hero {
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.25)),
+        url("[images.unsplash.com](https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1800&q=85)")
+        center/cover;
+      display: flex;
+      min-height: 100vh;
+      padding: 110px 7% 60px;
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      color: var(--red);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.2rem;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 7rem);
+      letter-spacing: -0.35rem;
+      line-height: 0.9;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      color: #ddd;
+      font-size: 1.08rem;
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    section {
+      padding: 90px 7%;
+    }
+
+    .section-heading {
+      margin-bottom: 45px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    .products {
+      background: var(--light);
+      color: var(--black);
+    }
+
+    .product-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: transform 0.25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .product-card img {
+      display: block;
+      height: 230px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .product-content {
+      padding: 26px;
+    }
+
+    .product-content h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .product-content p {
+      color: #666;
+      min-height: 52px;
+    }
+
+    .product-meta {
+      align-items: center;
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      margin-top: 24px;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .features {
+      background: var(--dark);
+    }
+
+    .feature-grid {
+      display: grid;
+      gap: 22px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .feature {
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 35px;
+    }
+
+    .feature-number {
+      color: var(--red);
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .feature h3 {
+      margin: 12px 0;
+    }
+
+    .feature p {
+      color: var(--muted);
+    }
+
+    .newsletter {
+      background: var(--red);
+      text-align: center;
+    }
+
+    .newsletter h2 {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      text-transform: uppercase;
+    }
+
+    .newsletter p {
+      margin: 12px auto 28px;
+      max-width: 570px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      margin: auto;
+      max-width: 600px;
+    }
+
+    .newsletter-form input {
+      border: 0;
+      border-radius: 4px 0 0 4px;
+      flex: 1;
+      min-width: 0;
+      padding: 16px;
+    }
+
+    .newsletter-form button {
+      background: var(--black);
+      border: 0;
+      border-radius: 0 4px 4px 0;
+      color: var(--white);
+      cursor: pointer;
+      font-weight: 800;
+      padding: 0 25px;
+    }
+
+    footer {
+      color: var(--muted);
+      padding: 35px 7%;
+      text-align: center;
+    }
+
+    .notice {
+      font-size: 0.76rem;
+      margin-top: 10px;
+    }
+
+    #toast {
+      background: var(--white);
+      border-left: 5px solid var(--red);
+      bottom: 25px;
+      color: var(--black);
+      opacity: 0;
+      padding: 15px 22px;
+      pointer-events: none;
+      position: fixed;
+      right: 25px;
+      transform: translateY(20px);
+      transition: 0.25s;
+      z-index: 20;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 850px) {
+      .nav-links {
+        display: none;
+      }
+
+      .product-grid,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        letter-spacing: -0.18rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-actions,
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .newsletter-form input,
+      .newsletter-form button {
+        border-radius: 4px;
+        min-height: 54px;
+      }
+    }
+  </style>
+</head>
+
 <body>
-<video id="videoBackground" autoplay muted loop playsinline preload="auto"><source src="love_background.mp4" type="video/mp4"></video>
-<div id="intro"><section class="card"><div class="eyebrow">A little something for you</div><div class="heart">♥</div><h1 class="headline">For <span>Zita</span> ❤️</h1><p>Yesterday was one of those days I wish I could replay over and over again. I had so much fun with you, and now that we're apart, I already miss you.</p><p>I wish I could see you again, hold you close, and spend more time with you.</p><p><strong>I love you, Zita. ❤️</strong></p><button class="btn" id="open">Open my heart 💗</button><div class="small">Made with love, just for you.</div></section></div>
-<main id="lovePage"><section class="card"><div class="eyebrow">A little reminder for you</div><div class="heart">♥</div><h1 class="headline">I love you<br><span>Zita.</span></h1><div class="counter" id="count">1</div><div class="countlabel">times I've said it ❤️</div><button class="btn" id="love">I LOVE YOU ❤️</button><p class="message" id="message">Yesterday made me realize again how much I love being around you. I wish I could see you right now. ❤️</p><div class="signature">— Always yours</div><div class="tools"><button class="tool" id="sound">🔊 Turn sound on</button><button class="tool" id="reset">↺ Reset count</button></div><div class="small">Every tap is another little “I love you.”</div></section></main>
-<script>
-let count=1;const counter=document.getElementById('count'),video=document.getElementById('videoBackground');
-document.getElementById('open').onclick=()=>{document.getElementById('intro').style.display='none';document.getElementById('lovePage').style.display='flex';video.muted=false;video.volume=1;video.play().catch(()=>{document.getElementById('sound').textContent='🔊 Tap to enable sound';});};
-document.getElementById('sound').onclick=()=>{video.muted=!video.muted;video.volume=1;document.getElementById('sound').textContent=video.muted?'🔇 Sound off':'🔊 Sound on';if(!video.muted)video.play().catch(()=>{});};
-document.getElementById('love').onclick=()=>{count++;counter.textContent=count.toLocaleString();heartBurst();const messages=['I love you more than words can say. ❤️','Yesterday was so beautiful because I was with you. 💗','I wish I could be beside you right now. 💞','You make my world softer and brighter. 🌹','My heart keeps choosing you. ❤️','I miss you already, Zita. 🥺💕'];document.getElementById('message').textContent=messages[Math.floor(Math.random()*messages.length)];};
-document.getElementById('reset').onclick=()=>{count=1;counter.textContent=count;};
-function heartBurst(){for(let i=0;i<10;i++){let h=document.createElement('span');h.className='float';h.textContent=['❤️','💗','💕','💖','💘'][Math.floor(Math.random()*5)];h.style.left=(Math.random()*100)+'vw';h.style.fontSize=(18+Math.random()*25)+'px';h.style.animationDuration=(2.5+Math.random()*2)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),5000);}}
-</script></body></html>
+  <nav>
+    <a class="logo" href="#home">Tesla <span>Prime</span> Store</a>
+
+    <ul class="nav-links">
+      <li><a href="#vehicles">Vehicles</a></li>
+      <li><a href="#benefits">Benefits</a></li>
+      <li><a href="#updates">Updates</a></li>
+    </ul>
+
+    <button class="cart-button" type="button">
+      Cart (<span id="cart-count">0</span>)
+    </button>
+  </nav>
+
+  <main>
+    <header class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Electric. Intelligent. Premium.</p>
+        <h1>Drive the future</h1>
+        <p>
+          Discover premium electric vehicles and energy solutions through
+          Tesla Prime Store.
+        </p>
+
+        <div class="hero-actions">
+          <a class="primary-button" href="#vehicles">Shop vehicles</a>
+          <a class="secondary-button" href="#benefits">Why go electric?</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="products" id="vehicles">
+      <div class="section-heading">
+        <h2>Featured vehicles</h2>
+        <p>Choose the electric vehicle that fits your journey.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <img
+            src="[images.unsplash.com](https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=900&q=80)"
+            alt="White electric sedan"
+          >
+          <div class="product-content">
+            <h3>Model 3</h3>
+            <p>Efficient performance, smart technology and minimalist comfort.</p>
+            <div class="product-meta">
+              <span class="price">Request price</span>
+              <button class="product-button" data-product="Model 3">Add to cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img
+            src="[images.unsplash.com](https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=900&q=80)"
+            alt="Premium electric car"
+          >
+          <div class="product-content">
+            <h3>Model S</h3>
+            <p>Luxury, range and breathtaking acceleration in one vehicle.</p>
+            <div class="product-meta">
+              <span class="price">Request price</span>
+              <button class="product-button" data-product="Model S">Add to cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img
+            src="[images.unsplash.com](https://images.unsplash.com/photo-1617704548623-340376564e68?auto=format&fit=crop&w=900&q=80)"
+            alt="Electric SUV"
+          >
+          <div class="product-content">
+            <h3>Model X</h3>
+            <p>Spacious electric mobility designed for families and adventures.</p>
+            <div class="product-meta">
+              <span class="price">Request price</span>
+              <button class="product-button" data-product="Model X">Add to cart</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="features" id="benefits">
+      <div class="section-heading">
+        <h2>Prime benefits</h2>
+        <p>More than transportation - a cleaner way to move.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="feature-number">01</span>
+          <h3>Electric performance</h3>
+          <p>Instant acceleration and a responsive, quiet driving experience.</p>
+        </article>
+
+        <article class="feature">
+          <span class="feature-number">02</span>
+          <h3>Smart technology</h3>
+          <p>Connected controls and intelligent features built around the driver.</p>
+        </article>
+
+        <article class="feature">
+          <span class="feature-number">03</span>
+          <h3>Lower emissions</h3>
+          <p>Move toward a cleaner future with fully electric transportation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="newsletter" id="updates">
+      <h2>Get prime updates</h2>
+      <p>Receive product news, availability announcements and store updates.</p>
+
+      <form class="newsletter-form" id="newsletter-form">
+        <input
+          id="email"
+          type="email"
+          placeholder="Enter your email address"
+          aria-label="Email address"
+          required
+        >
+        <button type="submit">Subscribe</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Tesla Prime Store.</p>
+    <p class="notice">
+      Independent demonstration storefront. Not affiliated with or endorsed by Tesla, Inc.
+    </p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const cartCount = document.getElementById("cart-count");
+    const toast = document.getElementById("toast");
+    const productButtons = document.querySelectorAll(".product-button");
+    const newsletterForm = document.getElementById("newsletter-form");
+    let cartItems = 0;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      window.setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    productButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        cartItems += 1;
+        cartCount.textContent = cartItems;
+        showToast(`${button.dataset.product} added to your cart.`);
+      });
+    });
+
+    newsletterForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = document.getElementById("email");
+
+      showToast(`Updates will be sent to ${email.value}.`);
+      newsletterForm.reset();
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
